@@ -7,7 +7,8 @@ import { TokenTheme } from "@supernovaio/sdk-exporters"
 import { DEFAULT_STYLE_FILE_NAMES } from "../constants/defaults"
 import { createHierarchicalStructure, deepMerge, processTokenName } from "../utils/token-hierarchy"
 import { NamingHelper } from "@supernovaio/export-utils"
-import { ThemeExportStyle, TokenNameStructure } from "../../config"
+import { ThemeExportStyle, TokenNameStructure, TokenOutputSchema } from "../../config"
+import { tokenLeaf } from "../utils/dtcg"
 
 /**
  * Creates a value object for a token, either as a simple value or themed values
@@ -18,9 +19,9 @@ function createTokenValue(
   theme?: TokenTheme
 ): any {
   const baseValue = value.replace(/['"]/g, '')
-  const description = token.description && exportConfiguration.showDescriptions 
-    ? { description: token.description.trim() } 
-    : {}
+  const description = token.description && exportConfiguration.showDescriptions
+    ? token.description.trim()
+    : undefined
   
   // Get the token type, forcing a return value even when prefixes are disabled
   const tokenType = getTokenPrefix(token.tokenType, true)
@@ -32,33 +33,46 @@ function createTokenValue(
     // Include base value only when processing base tokens (no theme)
     // This ensures base values only come from the base file
     if (!theme && exportConfiguration.exportBaseValues) {
-      valueObject['base'] = {
-        value: baseValue,
-        type: tokenType
-      }
+      valueObject['base'] = tokenLeaf(
+        baseValue,
+        token,
+        tokenType,
+        exportConfiguration.tokenOutputSchema,
+        exportConfiguration.reactNativeValues,
+      )
     }
 
     // Add themed value if theme is provided
     if (theme) {
-      valueObject[ThemeHelper.getThemeIdentifier(theme, StringCase.kebabCase)] = {
-        value: baseValue,
-        type: tokenType
-      }
+      valueObject[ThemeHelper.getThemeIdentifier(theme, StringCase.kebabCase)] = tokenLeaf(
+        baseValue,
+        token,
+        tokenType,
+        exportConfiguration.tokenOutputSchema,
+        exportConfiguration.reactNativeValues,
+      )
     }
 
     // Add description last
     return {
       ...valueObject,
-      ...description
+      ...(description
+        ? exportConfiguration.tokenOutputSchema === TokenOutputSchema.Dtcg
+          ? { $description: description }
+          : { description }
+        : {}),
     }
   }
 
   // Default case - return simple value object with type
-  return {
-    value: baseValue,
-    type: tokenType,
-    ...description
-  }
+  return tokenLeaf(
+    baseValue,
+    token,
+    tokenType,
+    exportConfiguration.tokenOutputSchema,
+    exportConfiguration.reactNativeValues,
+    description,
+  )
 }
 
 /**
@@ -117,7 +131,11 @@ function processTokensToObject(
   // Add generated file disclaimer if enabled
   // This helps users understand that the file is auto-generated
   if (exportConfiguration.showGeneratedFileDisclaimer) {
-    tokenObject._comment = exportConfiguration.disclaimer
+    if (exportConfiguration.tokenOutputSchema === TokenOutputSchema.Dtcg) {
+      tokenObject.$description = exportConfiguration.disclaimer
+    } else {
+      tokenObject._comment = exportConfiguration.disclaimer
+    }
   }
   
   // Process each token and build the hierarchical structure
