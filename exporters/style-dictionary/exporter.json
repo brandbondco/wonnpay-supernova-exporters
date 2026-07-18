@@ -5,7 +5,7 @@
     "author": "Brand & Bond",
     "organization": "Brand & Bond",
     "homepage": "https://github.com/brandbondco/wonnpay-supernova-exporters",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "usesBrands": true,
     "usesThemes": true,
     "executable": "/dist/build.js",
