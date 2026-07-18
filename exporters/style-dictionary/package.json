@@ -1,6 +1,6 @@
 {
   "name": "@brandbondco/wonnpay-style-dictionary-exporter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Export Wonn Pay design tokens as DTCG JSON with React Native-ready values",
   "main": "index.js",
   "scripts": {

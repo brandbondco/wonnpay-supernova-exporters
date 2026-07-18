@@ -15,17 +15,25 @@ const dimensionTypes = new Set<TokenType>([
 
 const isReference = (value: string): boolean => /^\{[^}]+\}$/.test(value)
 
-const isWeightToken = (token: Token): boolean => {
+const isWeightToken = (token: Token, value?: string): boolean => {
   if (token.tokenType === TokenType.fontWeight) return true
 
-  return [...(token.tokenPath || []), token.name].some((part) => {
+  const tokenParts = [...(token.tokenPath || []), token.name]
+  const referencePath = value?.match(/^\{([^}]+)\}$/)?.[1]
+  if (referencePath) tokenParts.push(...referencePath.split("."))
+
+  return tokenParts.some((part) => {
     const normalized = part.toLowerCase().replace(/[^a-z]/g, "")
     return normalized === "weight" || normalized === "fontweight"
   })
 }
 
-export function normalizedTokenType(token: Token, sourceType: string): string {
-  if (isWeightToken(token)) return "fontWeight"
+export function normalizedTokenType(
+  token: Token,
+  sourceType: string,
+  value: string,
+): string {
+  if (isWeightToken(token, value)) return "fontWeight"
   if (dimensionTypes.has(token.tokenType)) return "dimension"
   return sourceType
 }
@@ -55,7 +63,7 @@ export function tokenLeaf(
   description?: string,
 ): Record<string, unknown> {
   const normalizedValue = normalizedTokenValue(value, token, reactNativeValues)
-  const normalizedType = normalizedTokenType(token, sourceType)
+  const normalizedType = normalizedTokenType(token, sourceType, value)
 
   if (schema === TokenOutputSchema.Dtcg) {
     return {

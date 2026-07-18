@@ -77,6 +77,21 @@ test("preserves references for Style Dictionary resolution", () => {
   })
 })
 
+test("types references to weight tokens as fontWeight", () => {
+  const result = tokenLeaf(
+    "{dimension.weight.regular}",
+    token({ tokenPath: ["semantic", "body"], name: "regular" }),
+    "dimension",
+    TokenOutputSchema.Dtcg,
+    true,
+  )
+
+  assert.deepEqual(result, {
+    $value: "{dimension.weight.regular}",
+    $type: "fontWeight",
+  })
+})
+
 test("can still emit legacy keys when explicitly selected", () => {
   const result = tokenLeaf(
     "16px",
