@@ -27,7 +27,16 @@ export enum TokenNameStructure {
   CollectionPathAndName = "collectionPathAndName"
 }
 
+export enum TokenOutputSchema {
+  Legacy = "legacy",
+  Dtcg = "dtcg"
+}
+
 export type ExporterConfiguration = {
+  /** Controls whether token leaves use legacy value/type keys or DTCG $value/$type keys */
+  tokenOutputSchema: TokenOutputSchema
+  /** When enabled, converts CSS dimensions and font weights to React Native-compatible values */
+  reactNativeValues: boolean
   /** When enabled, a disclaimer showing the fact that the file was generated automatically and should not be changed manually will appear in all style styles */
   showGeneratedFileDisclaimer: boolean
   /** When enabled, a disclaimer showing the fact that the file was generated automatically and should not be changed manually will appear in all style styles */

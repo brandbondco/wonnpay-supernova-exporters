@@ -1,13 +1,15 @@
 {
-  "name": "@supernovaio/exporter-style-dictionary",
-  "version": "2.5.0",
-  "description": "Export your design system tokens into Style Dictionary format using Supernova.io export engine",
+  "name": "@brandbondco/wonnpay-style-dictionary-exporter",
+  "version": "1.0.0",
+  "description": "Export Wonn Pay design tokens as DTCG JSON with React Native-ready values",
   "main": "index.js",
   "scripts": {
     "dev": "npx webpack --mode=development --watch",
-    "build": "npx webpack --mode=production"
+    "build": "npx webpack --mode=production",
+    "test": "tsx --test test/**/*.test.ts",
+    "check": "npm run test && npm run build"
   },
-  "author": "Supernova.io",
+  "author": "Brand & Bond",
   "license": "MIT",
   "dependencies": {
     "@supernovaio/export-utils": "file:../../utils"
@@ -20,6 +22,7 @@
     "prettier": "3.0.3",
     "terser-webpack-plugin": "5.4.0",
     "ts-loader": "^7.0.5",
+    "tsx": "^4.20.6",
     "typescript": "^5.2.2",
     "webpack": "5.105.4",
     "webpack-cli": "6.0.1"

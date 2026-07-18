@@ -1,8 +1,8 @@
 ![Style Dictionary Exporter](https://raw.githubusercontent.com/Supernova-Studio/exporters/main/exporters/style-dictionary/resources/header.png)
 
-# Style Dictionary Exporter
+# Wonn Pay Style Dictionary Exporter
 
-The Style Dictionary Exporter is a powerful package for converting your design system data into Style Dictionary format. It facilitates a seamless transition from design to development, ensuring consistency and accuracy throughout the process. The Style Dictionary exporter has a variety of configuration options to make sure the output always fits your codebase.
+This custom Supernova exporter generates DTCG-shaped Style Dictionary JSON for the Wonn Pay React Native design system. It preserves token references and themes while converting CSS-oriented measurements into React Native-ready values.
 
 ## Exporter features
 
@@ -15,6 +15,8 @@ This exporter package takes your design system tokens and converts them to Style
 - **Customizable formatting:** Can be configured to generate each token using various formatting, like hex, rgb, camelCase and so on.
 - **Comment support:** Can include descriptions for each token as metadata, if provided. Can also provide a disclaimer at the top of each file to prevent people from tinkering with the generated code manually.
 - **File organization:** Can generate output in various ways, such as separate files for each token type, or a single file with all tokens.
+- **DTCG output:** Emits `$value`, `$type`, and `$description` properties by default.
+- **React Native values:** Converts pixel dimensions to numbers and font weights to unitless strings.
 
 ## Example of output
 
@@ -55,18 +57,21 @@ The exporter would produce:
 
 ```json
 {
-  "_comment": "This file was generated automatically by Supernova.io and should not be changed manually.",
+  "$description": "This file was generated automatically by Supernova.io and should not be changed manually.",
   "color": {
     "buttonPrimaryBackground": {
-      "description": "Primary button background color",
+      "$description": "Primary button background color",
       "base": {
-        "value": "#000000"
+        "$value": "#000000",
+        "$type": "color"
       },
       "theme-light": {
-        "value": "{color.primitives.gold.400}"
+        "$value": "{color.primitives.gold.400}",
+        "$type": "color"
       },
       "theme-dark": {
-        "value": "{color.primitives.gold.600}"
+        "$value": "{color.primitives.gold.600}",
+        "$type": "color"
       }
     }
   }
@@ -89,6 +94,8 @@ Here is a list of all the configuration options this exporter provides:
 - **tokenPrefixes:** Define specific prefixes for each token type (when customizeTokenPrefixes is enabled)
 
 ### Token values
+- **tokenOutputSchema:** Generate DTCG (`$value` / `$type`) or legacy (`value` / `type`) token properties. Defaults to DTCG.
+- **reactNativeValues:** Convert pixel dimensions to numbers and font weights to unitless strings. Enabled by default.
 - **colorFormat:** Set the format for color exports (HEX, RGB, HSL, OKLCH with various options).
 - **forceRemUnit:** Convert all pixel values to REM units.
 - **remBase:** Base pixel value for REM conversion (when forceRemUnit is enabled).

@@ -1,5 +1,31 @@
 [
     {
+        "key": "tokenOutputSchema",
+        "type": "enum",
+        "default": "dtcg",
+        "title": "Token output schema",
+        "description": "Choose legacy Style Dictionary keys or DTCG $value/$type keys.",
+        "category": "Token values",
+        "options": {
+            "dtcg": {
+                "label": "DTCG ($value / $type)",
+                "description": "Generate DTCG-compatible token property names."
+            },
+            "legacy": {
+                "label": "Legacy (value / type)",
+                "description": "Generate legacy Style Dictionary token property names."
+            }
+        }
+    },
+    {
+        "key": "reactNativeValues",
+        "type": "boolean",
+        "default": true,
+        "title": "React Native values",
+        "description": "Convert pixel dimensions to numbers and font weights to unitless strings.",
+        "category": "Token values"
+    },
+    {
         "key": "tokenNameStructure",
         "type": "enum",
         "default": "pathAndName",

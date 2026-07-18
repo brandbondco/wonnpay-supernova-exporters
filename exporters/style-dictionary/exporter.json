@@ -1,17 +1,18 @@
 {
-    "id": "supernovaio.exporter-style-dictionary",
-    "name": "Style Dictionary",
-    "description": "Export your design tokens to Style Dictionary format.",
-    "author": "Supernova.io",
-    "organization": "Supernova.io",
-    "homepage": "https://supernova.io",
-    "version": "2.4.1",
+    "id": "brandbondco.wonnpay-style-dictionary",
+    "name": "Wonn Pay Style Dictionary",
+    "description": "Export Wonn Pay design tokens as DTCG JSON with React Native-ready values.",
+    "author": "Brand & Bond",
+    "organization": "Brand & Bond",
+    "homepage": "https://github.com/brandbondco/wonnpay-supernova-exporters",
+    "version": "1.0.0",
     "usesBrands": true,
     "usesThemes": true,
     "executable": "/dist/build.js",
     "engine": "latest",
     "tags": [
-        "CSS",
+        "React Native",
+        "DTCG",
         "Tokens",
         "Style Dictionary"
     ]

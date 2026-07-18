@@ -14,5 +14,6 @@
     "paths": {
       "@supernovaio/sdk-exporters": ["./node_modules/@supernovaio/sdk-exporters"]
     }
-  }
+  },
+  "exclude": ["dist", "node_modules", "test"]
 }
